@@ -1,0 +1,23 @@
+# mcfleet example configuration.
+# Copy to fleet.toml and edit. Keep real RCON passwords in environment variables.
+
+[fleet]
+base_dir = "/srv/minecraft"
+backup_dir = "/srv/minecraft/backups"
+default_timeout = 10
+
+[servers.lobby]
+dir = "lobby"
+port = 25560
+rcon_port = 25579
+rcon_password_env = "MCFLEET_LOBBY_RCON_PASSWORD"
+start_command = ["bash", "start.sh"]
+stop_command = "stop"
+
+[servers.survival]
+dir = "survival"
+port = 25567
+rcon_port = 25586
+rcon_password_env = "MCFLEET_SURVIVAL_RCON_PASSWORD"
+start_command = ["bash", "start.sh"]
+stop_command = "stop"
