@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import os
 import signal
 import subprocess
@@ -10,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import FleetConfig, ServerConfig
-from .errors import ProcessError
+from .errors import ProcessError, RconError
 from .rcon import RconClient
 from .util import is_port_open
 
@@ -157,16 +158,13 @@ def stop_server(server: ServerConfig, config: FleetConfig) -> str:
         return "already stopped"
 
     if server.rcon_port and server.rcon_password:
-        try:
-            with RconClient(
-                "127.0.0.1",
-                server.rcon_port,
-                server.rcon_password,
-                timeout=5.0,
-            ) as client:
-                client.command(server.stop_command)
-        except Exception:
-            pass  # fall back to signals below
+        with contextlib.suppress(OSError, RconError), RconClient(
+            "127.0.0.1",
+            server.rcon_port,
+            server.rcon_password,
+            timeout=5.0,
+        ) as client:
+            client.command(server.stop_command)
 
     deadline = time.monotonic() + min(server.stop_timeout, 30.0)
     while time.monotonic() < deadline:

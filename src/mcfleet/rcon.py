@@ -5,6 +5,7 @@ from __future__ import annotations
 import socket
 import struct
 from dataclasses import dataclass
+from typing import Self
 
 from .errors import RconConnectionClosed, RconError
 
@@ -85,7 +86,7 @@ class RconClient:
         self._sock: socket.socket | None = None
         self._next_id = 0
 
-    def __enter__(self) -> "RconClient":
+    def __enter__(self) -> Self:
         self.connect()
         return self
 
@@ -138,7 +139,7 @@ class RconClient:
             while True:
                 try:
                     packet = read_packet(self._sock)
-                except (socket.timeout, RconConnectionClosed):
+                except (TimeoutError, RconConnectionClosed):
                     break
                 if packet.type != TYPE_RESPONSE:
                     break

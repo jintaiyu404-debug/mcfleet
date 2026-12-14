@@ -13,7 +13,7 @@ from .backup import create_backup
 from .config import FleetConfig, get_server, load_config
 from .deploy import deploy_jar
 from .errors import McfleetError
-from .process import restart_server, start_server, stop_server
+from .process import start_server, stop_server
 from .rcon import RconClient
 from .status import query_status
 from .util import format_table, human_size, is_port_open
@@ -268,10 +268,7 @@ def cmd_doctor(config: FleetConfig, args: argparse.Namespace) -> int:
     print(f"config {config.path}")
     print(f"base   {config.base_dir}")
 
-    if sys.version_info < (3, 11):
-        fail("Python 3.11 or newer is required")
-    else:
-        ok("Python version")
+    ok("Python version")
 
     if not config.base_dir.is_dir():
         fail(f"base_dir does not exist: {config.base_dir}")

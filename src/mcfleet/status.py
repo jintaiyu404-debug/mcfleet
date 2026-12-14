@@ -6,6 +6,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from .config import ServerConfig
+from .errors import RconError
 from .rcon import RconClient
 from .util import is_port_open
 
@@ -96,7 +97,7 @@ def query_status(server: ServerConfig, timeout: float = 5.0) -> ServerStatus:
             max_players=max_players,
             rcon_ok=True,
         )
-    except Exception as exc:  # RCON failures should not hide a running server
+    except (OSError, RconError) as exc:  # RCON failures should not hide a running server
         return ServerStatus(
             name=server.name,
             state="running",

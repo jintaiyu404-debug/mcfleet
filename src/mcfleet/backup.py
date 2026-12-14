@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
 import tarfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from .config import FleetConfig, ServerConfig
-from .errors import BackupError
+from .errors import BackupError, RconError
 from .rcon import RconClient
 from .util import timestamp
 
@@ -102,8 +103,6 @@ def create_backup(
     finally:
         if client is not None:
             if save_disabled:
-                try:
+                with contextlib.suppress(OSError, RconError):
                     client.command("save-on")
-                except Exception:
-                    pass
             client.close()

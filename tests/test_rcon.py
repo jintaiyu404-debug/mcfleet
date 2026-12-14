@@ -30,7 +30,7 @@ class FakeRconServer(threading.Thread):
                         "There are 2 of 20 players online",
                     )
                 )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self.error = exc
         finally:
             self.sock.close()
