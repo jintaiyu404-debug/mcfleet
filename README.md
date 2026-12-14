@@ -38,7 +38,7 @@ Most small Minecraft networks end up with a pile of shell scripts:
 ## Install
 
 ```bash
-git clone https://github.com/your-name/mcfleet.git
+git clone https://github.com/jintaiyu404-debug/mcfleet.git
 cd mcfleet
 python3 -m venv .venv
 . .venv/bin/activate
